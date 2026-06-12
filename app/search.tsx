@@ -4,11 +4,13 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 
 import { CategoryFilterChips } from "@/components/CategoryFilterChips";
 import { DreamListItem } from "@/components/DreamListItem";
+import { DreamTypeFilterChips } from "@/components/DreamTypeFilterChips";
 import { SearchBar } from "@/components/SearchBar";
 import { getCategoryByName } from "@/data/categories";
 import { useTheme } from "@/hooks/useTheme";
 import { ThemeColors } from "@/constants/theme";
 import { dreams } from "@/data/dreams";
+import { parseDreamType } from "@/lib/dreamType";
 import { searchDreams } from "@/lib/searchDreams";
 import { Dream } from "@/types/dream";
 
@@ -18,23 +20,25 @@ export default function SearchScreen() {
     () => createStyles(colors, layout, spacing),
     [colors, layout, spacing]
   );
-  const { q, category: categoryParam } = useLocalSearchParams<{
+  const { q, category: categoryParam, type: typeParam } = useLocalSearchParams<{
     q?: string;
     category?: string;
+    type?: string;
   }>();
   const query = typeof q === "string" ? q : "";
   const category =
     typeof categoryParam === "string" && getCategoryByName(categoryParam)
       ? categoryParam
       : undefined;
+  const dreamType = parseDreamType(typeof typeParam === "string" ? typeParam : undefined);
   const categoryInfo = category ? getCategoryByName(category) : undefined;
 
   const results = useMemo(
-    () => searchDreams(query, dreams, category),
-    [query, category]
+    () => searchDreams(query, dreams, category, dreamType),
+    [query, category, dreamType]
   );
 
-  const hasFilter = Boolean(query.trim() || category);
+  const hasFilter = Boolean(query.trim() || category || dreamType);
   const showResults = hasFilter && results.length > 0;
   const showEmptyResults = hasFilter && results.length === 0;
 
@@ -43,14 +47,13 @@ export default function SearchScreen() {
   );
 
   const resultLabel = useMemo(() => {
-    if (categoryInfo && query.trim()) {
-      return `${categoryInfo.label} · "${query.trim()}" · ${results.length}개`;
-    }
-    if (categoryInfo) {
-      return `${categoryInfo.label} · ${results.length}개`;
-    }
-    return `${results.length}개의 결과`;
-  }, [categoryInfo, query, results.length]);
+    const parts: string[] = [];
+    if (categoryInfo) parts.push(categoryInfo.label);
+    if (dreamType) parts.push(dreamType);
+    if (query.trim()) parts.push(`"${query.trim()}"`);
+    parts.push(`${results.length}개`);
+    return parts.join(" · ");
+  }, [categoryInfo, dreamType, query, results.length]);
 
   return (
     <View style={styles.screen}>
@@ -58,9 +61,19 @@ export default function SearchScreen() {
         <SearchBar
           initialQuery={query}
           category={category}
-          autoFocus={!query && !category}
+          type={dreamType}
+          autoFocus={!query && !category && !dreamType}
         />
-        <CategoryFilterChips selectedCategory={category} query={query} />
+        <CategoryFilterChips
+          selectedCategory={category}
+          selectedType={dreamType}
+          query={query}
+        />
+        <DreamTypeFilterChips
+          selectedType={dreamType}
+          selectedCategory={category}
+          query={query}
+        />
 
         {!hasFilter ? (
           <View style={styles.emptyWrap}>
@@ -73,8 +86,8 @@ export default function SearchScreen() {
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyTitle}>검색 결과가 없어요</Text>
             <Text style={styles.emptyText}>
-              {categoryInfo
-                ? `${categoryInfo.label} 카테고리에서 다른 키워드로 검색해 보세요`
+              {categoryInfo || dreamType
+                ? "다른 키워드나 필터로 다시 검색해 보세요"
                 : "다른 키워드나 카테고리로 다시 검색해 보세요"}
             </Text>
           </View>

@@ -11,10 +11,12 @@ import {
 import { useTheme } from "@/hooks/useTheme";
 import { addSearchHistory } from "@/lib/searchHistory";
 import { ThemeColors } from "@/constants/theme";
+import { DreamType } from "@/types/dream";
 
 interface SearchBarProps {
   initialQuery?: string;
   category?: string;
+  type?: DreamType;
   autoFocus?: boolean;
   variant?: "default" | "hero";
 }
@@ -24,6 +26,7 @@ const SEARCH_HEIGHT = 52;
 export function SearchBar({
   initialQuery = "",
   category,
+  type,
   autoFocus = false,
   variant = "default",
 }: SearchBarProps) {
@@ -41,6 +44,7 @@ export function SearchBar({
     const params = new URLSearchParams();
     params.set("q", searchQuery);
     if (category) params.set("category", category);
+    if (type) params.set("type", type);
     return `/search?${params.toString()}`;
   };
 

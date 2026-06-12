@@ -1,6 +1,8 @@
+import { Link } from "expo-router";
 import { useMemo } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { APP_LEGAL_NAME, APP_VERSION } from "@/constants/legal";
 import { useThemePreference, ThemePreference } from "@/context/ThemePreferenceContext";
 import { useTheme } from "@/hooks/useTheme";
 import { ThemeColors } from "@/constants/theme";
@@ -81,6 +83,32 @@ export default function SettingsScreen() {
             );
           })}
         </View>
+
+        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>데이터</Text>
+        <Text style={styles.sectionHint}>
+          즐겨찾기·검색 기록·꿈 일기는 서버로 전송되지 않으며, 이 기기에만 저장됩니다.
+          앱을 삭제하면 함께 삭제됩니다.
+        </Text>
+
+        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>정보</Text>
+        <View style={styles.linkList}>
+          <Link href="/privacy" asChild>
+            <Pressable style={({ pressed }) => [styles.linkRow, pressed && styles.linkRowPressed]}>
+              <Text style={styles.linkLabel}>개인정보처리방침</Text>
+              <Text style={styles.chevron}>›</Text>
+            </Pressable>
+          </Link>
+          <Link href="/legal" asChild>
+            <Pressable style={({ pressed }) => [styles.linkRow, pressed && styles.linkRowPressed]}>
+              <Text style={styles.linkLabel}>이용 안내 및 면책</Text>
+              <Text style={styles.chevron}>›</Text>
+            </Pressable>
+          </Link>
+        </View>
+
+        <Text style={styles.appMeta}>
+          {APP_LEGAL_NAME} v{APP_VERSION}
+        </Text>
       </View>
     </ScrollView>
   );
@@ -113,6 +141,9 @@ function createStyles(
       fontWeight: "800",
       letterSpacing: -0.4,
       marginBottom: spacing.xs,
+    },
+    sectionLabelSpaced: {
+      marginTop: spacing.lg,
     },
     sectionHint: {
       color: colors.textSecondary,
@@ -178,6 +209,38 @@ function createStyles(
       borderRadius: borderRadius.full,
       height: 12,
       width: 12,
+    },
+    linkList: {
+      gap: spacing.sm,
+    },
+    linkRow: {
+      alignItems: "center",
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: borderRadius.lg,
+      borderWidth: 1,
+      flexDirection: "row",
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.md,
+    },
+    linkRowPressed: {
+      backgroundColor: colors.primaryMuted,
+    },
+    linkLabel: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 15,
+      fontWeight: "600",
+    },
+    chevron: {
+      color: colors.textTertiary,
+      fontSize: 20,
+    },
+    appMeta: {
+      color: colors.textTertiary,
+      fontSize: 12,
+      marginTop: spacing.lg,
+      textAlign: "center",
     },
   });
 }

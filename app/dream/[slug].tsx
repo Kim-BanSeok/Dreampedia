@@ -9,6 +9,8 @@ import {
 } from "react-native";
 
 import { ContentCard } from "@/components/ContentCard";
+import { DreamContentBody } from "@/components/DreamContentBody";
+import { DisclaimerNotice } from "@/components/DisclaimerNotice";
 import { DreamTypeBadge } from "@/components/DreamTypeBadge";
 import { getCategoryLabel } from "@/data/categories";
 import { useTheme } from "@/hooks/useTheme";
@@ -99,7 +101,7 @@ export default function DreamDetailScreen() {
         </ContentCard>
 
         <ContentCard title="상세 해몽">
-          <Text style={styles.bodyText}>{dream.content}</Text>
+          <DreamContentBody content={dream.content} />
         </ContentCard>
 
         <ContentCard title="조언" accent>
@@ -115,6 +117,8 @@ export default function DreamDetailScreen() {
             ))}
           </View>
         </ContentCard>
+
+        <DisclaimerNotice />
       </View>
     </ScrollView>
   );

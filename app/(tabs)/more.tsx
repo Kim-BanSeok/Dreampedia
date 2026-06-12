@@ -13,6 +13,11 @@ const MENU = [
   { href: "/dreams", label: "전체 꿈해몽", desc: "모든 해몽 보기", icon: "📖" },
 ] as const;
 
+const LEGAL_MENU = [
+  { href: "/privacy", label: "개인정보처리방침", desc: "데이터 처리 안내", icon: "🔒" },
+  { href: "/legal", label: "이용 안내 및 면책", desc: "서비스 성격·면책 사항", icon: "📋" },
+] as const;
+
 export default function MoreScreen() {
   const { colors, borderRadius, layout, spacing, shadow } = useTheme();
   const tabPadding = useTabScreenPadding();
@@ -29,6 +34,20 @@ export default function MoreScreen() {
       >
         <Text style={styles.title}>더보기</Text>
         {MENU.map((item) => (
+          <Link key={item.href} href={item.href} asChild>
+            <Pressable style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
+              <Text style={styles.rowIcon}>{item.icon}</Text>
+              <View style={styles.rowBody}>
+                <Text style={styles.rowLabel}>{item.label}</Text>
+                <Text style={styles.rowDesc}>{item.desc}</Text>
+              </View>
+              <Text style={styles.chevron}>›</Text>
+            </Pressable>
+          </Link>
+        ))}
+
+        <Text style={styles.sectionTitle}>정보</Text>
+        {LEGAL_MENU.map((item) => (
           <Link key={item.href} href={item.href} asChild>
             <Pressable style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
               <Text style={styles.rowIcon}>{item.icon}</Text>
@@ -69,6 +88,14 @@ function createStyles(
       fontSize: 24,
       fontWeight: "800",
       marginBottom: spacing.lg,
+    },
+    sectionTitle: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      fontWeight: "700",
+      letterSpacing: 0.2,
+      marginBottom: spacing.sm,
+      marginTop: spacing.md,
     },
     row: {
       alignItems: "center",

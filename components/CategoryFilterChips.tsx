@@ -12,14 +12,17 @@ import { categoryMeta } from "@/constants/categoryMeta";
 import { categories } from "@/data/categories";
 import { useTheme } from "@/hooks/useTheme";
 import { ThemeColors } from "@/constants/theme";
+import { DreamType } from "@/types/dream";
 
 interface CategoryFilterChipsProps {
   selectedCategory?: string;
+  selectedType?: DreamType;
   query?: string;
 }
 
 export function CategoryFilterChips({
   selectedCategory,
+  selectedType,
   query = "",
 }: CategoryFilterChipsProps) {
   const router = useRouter();
@@ -34,6 +37,7 @@ export function CategoryFilterChips({
     const trimmed = query.trim();
     if (trimmed) params.q = trimmed;
     if (category) params.category = category;
+    if (selectedType) params.type = selectedType;
 
     router.replace({
       pathname: "/search",

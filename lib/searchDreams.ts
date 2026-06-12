@@ -1,10 +1,11 @@
 import { getCategoryLabel } from "@/data/categories";
-import { Dream } from "@/types/dream";
+import { Dream, DreamType } from "@/types/dream";
 
 export function searchDreams(
   query: string,
   dreams: Dream[],
-  category?: string
+  category?: string,
+  type?: DreamType
 ): Dream[] {
   let filtered = dreams;
 
@@ -12,9 +13,13 @@ export function searchDreams(
     filtered = filtered.filter((dream) => dream.category === category);
   }
 
+  if (type) {
+    filtered = filtered.filter((dream) => dream.type === type);
+  }
+
   const q = query.trim().toLowerCase();
   if (!q) {
-    return category ? filtered : [];
+    return category || type ? filtered : [];
   }
 
   return filtered.filter((dream) => {

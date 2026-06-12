@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CategoryFilterChips } from "@/components/CategoryFilterChips";
+import { DreamTypeFilterChips } from "@/components/DreamTypeFilterChips";
 import { PopularKeywords } from "@/components/PopularKeywords";
 import { SearchBar } from "@/components/SearchBar";
 import { useTabScreenPadding } from "@/hooks/useTabScreenPadding";
@@ -25,9 +26,10 @@ export default function SearchTabScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>꿈해몽 검색</Text>
-        <Text style={styles.subtitle}>키워드나 카테고리로 꿈해몽을 찾아보세요</Text>
+        <Text style={styles.subtitle}>키워드, 카테고리, 길흉으로 꿈해몽을 찾아보세요</Text>
         <SearchBar autoFocus={false} />
         <CategoryFilterChips />
+        <DreamTypeFilterChips />
         <PopularKeywords />
       </ScrollView>
     </SafeAreaView>

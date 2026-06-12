@@ -1,11 +1,12 @@
-import { Link } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
+import { Link } from "expo-router";
 import { ReactNode, useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTheme } from "@/hooks/useTheme";
+import { APP_BRAND_EN, APP_BRAND_KO } from "@/constants/legal";
 import { ThemeColors } from "@/constants/theme";
+import { useTheme } from "@/hooks/useTheme";
 
 interface HomeHeroProps {
   children?: ReactNode;
@@ -16,7 +17,7 @@ export function HomeHero({ children }: HomeHeroProps) {
   const { colors, spacing, isDark } = useTheme();
   const styles = useMemo(
     () => createStyles(colors, spacing, insets.top, isDark),
-    [colors, spacing, insets.top, isDark]
+    [colors, spacing, insets.top, isDark],
   );
 
   return (
@@ -35,13 +36,21 @@ export function HomeHero({ children }: HomeHeroProps) {
 
       <View style={styles.topActions}>
         <Link href="/(tabs)/favorites-tab" asChild>
-          <Pressable style={styles.actionPill} accessibilityRole="button" accessibilityLabel="즐겨찾기">
+          <Pressable
+            style={styles.actionPill}
+            accessibilityRole="button"
+            accessibilityLabel="즐겨찾기"
+          >
             <Text style={styles.actionIcon}>☆</Text>
             <Text style={styles.actionText}>즐겨찾기</Text>
           </Pressable>
         </Link>
         <Link href="/recent" asChild>
-          <Pressable style={styles.actionPill} accessibilityRole="button" accessibilityLabel="최근 본 꿈">
+          <Pressable
+            style={styles.actionPill}
+            accessibilityRole="button"
+            accessibilityLabel="최근 본 꿈"
+          >
             <Text style={styles.actionIcon}>🕐</Text>
             <Text style={styles.actionText}>최근 본 꿈</Text>
           </Pressable>
@@ -49,11 +58,12 @@ export function HomeHero({ children }: HomeHeroProps) {
       </View>
 
       <Text style={styles.brand}>
-        <Text style={styles.brandAccent}>Dream</Text>
-        <Text style={styles.brandSuffix}>담</Text>
+        <Text style={styles.brandAccent}>{APP_BRAND_EN}</Text>
+        <Text style={styles.brandSuffix}> {APP_BRAND_KO}</Text>
       </Text>
       <Text style={styles.subtitle}>
-        오늘 꾼 꿈, 어떤 의미일까요?{"\n"}당신의 꿈이 전하는 메시지를 찾아보세요.
+        오늘 꾼 꿈, 어떤 의미일까요?{"\n"}당신의 꿈이 전하는 메시지를
+        찾아보세요.
       </Text>
 
       {children ? <View style={styles.searchSlot}>{children}</View> : null}
@@ -65,7 +75,7 @@ function createStyles(
   colors: ThemeColors,
   spacing: { md: number; lg: number; sm: number; xs: number },
   topInset: number,
-  isDark: boolean
+  isDark: boolean,
 ) {
   return StyleSheet.create({
     gradient: {
@@ -87,7 +97,9 @@ function createStyles(
       width: 84,
     },
     decorMoonGlow: {
-      backgroundColor: isDark ? "rgba(159,148,255,0.28)" : "rgba(255,255,255,0.65)",
+      backgroundColor: isDark
+        ? "rgba(159,148,255,0.28)"
+        : "rgba(255,255,255,0.65)",
       borderColor: isDark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.9)",
       borderRadius: 999,
       borderWidth: 1,
@@ -98,7 +110,9 @@ function createStyles(
     decorMoon: {
       fontSize: 46,
       opacity: isDark ? 1 : 0.9,
-      textShadowColor: isDark ? "rgba(159,148,255,0.6)" : "rgba(124,108,246,0.35)",
+      textShadowColor: isDark
+        ? "rgba(159,148,255,0.6)"
+        : "rgba(124,108,246,0.35)",
       textShadowOffset: { width: 0, height: 0 },
       textShadowRadius: 12,
     },
@@ -142,9 +156,9 @@ function createStyles(
       fontWeight: "600",
     },
     brand: {
-      fontSize: 34,
+      fontSize: 30,
       fontWeight: "800",
-      letterSpacing: -1,
+      letterSpacing: -0.8,
       marginBottom: spacing.sm,
     },
     brandAccent: {

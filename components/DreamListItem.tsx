@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { DreamTypeBadge } from "@/components/DreamTypeBadge";
 import { useTheme } from "@/hooks/useTheme";
+import { getDreamTypeAccentColor } from "@/lib/dreamType";
 import { ThemeColors } from "@/constants/theme";
 import { Dream } from "@/types/dream";
 
@@ -19,15 +20,16 @@ export function DreamListItem({ dream, index }: DreamListItemProps) {
     [colors, borderRadius, spacing]
   );
   const previewTags = dream.tags.slice(0, 3);
+  const accentColor = getDreamTypeAccentColor(dream.type, colors);
 
   return (
     <Link href={`/dream/${dream.slug}`} asChild>
       <Pressable
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
         accessibilityRole="button"
-        accessibilityLabel={`${dream.title} 해몽 보기`}
+        accessibilityLabel={`${dream.title} ${dream.type} 해몽 보기`}
       >
-        <View style={styles.accent} />
+        <View style={[styles.accent, { backgroundColor: accentColor }]} />
 
         <View style={styles.body}>
           <View style={styles.topRow}>
@@ -89,8 +91,6 @@ function createStyles(
     },
     accent: {
       alignSelf: "stretch",
-      backgroundColor: colors.primary,
-      opacity: 0.85,
       width: 4,
     },
     body: {

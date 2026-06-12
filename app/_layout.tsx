@@ -49,6 +49,14 @@ function RootLayoutNav() {
           options={{ title: "설정", headerBackTitle: "뒤로" }}
         />
         <Stack.Screen
+          name="privacy"
+          options={{ title: "개인정보처리방침", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="legal"
+          options={{ title: "이용 안내", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
           name="recent"
           options={{ title: "최근 본 꿈", headerBackTitle: "뒤로" }}
         />
