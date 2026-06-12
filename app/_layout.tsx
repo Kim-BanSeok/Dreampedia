@@ -1,56 +1,74 @@
-import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 
-import { useColorScheme } from '@/components/useColorScheme';
+import { ThemePreferenceProvider } from "@/context/ThemePreferenceContext";
+import { useTheme } from "@/hooks/useTheme";
 
 export {
-  // Catch any errors thrown by the Layout component.
   ErrorBoundary,
-} from 'expo-router';
-
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
-};
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
-
-export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  if (!loaded) {
-    return null;
-  }
-
-  return <RootLayoutNav />;
-}
+} from "expo-router";
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+  const { colors, isDark } = useTheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
+    <>
+      <StatusBar style={isDark ? "light" : "dark"} />
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: colors.background,
+          },
+          headerShadowVisible: false,
+          headerTintColor: colors.primary,
+          headerTitleStyle: {
+            color: colors.text,
+            fontWeight: "700",
+            fontSize: 17,
+          },
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="search" options={{ title: "검색 결과" }} />
+        <Stack.Screen
+          name="dream/[slug]"
+          options={{ title: "꿈해몽", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="dreams"
+          options={{ title: "꿈해몽", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen name="category/[name]" options={{ title: "카테고리" }} />
+        <Stack.Screen
+          name="categories"
+          options={{ title: "카테고리", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{ title: "설정", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="recent"
+          options={{ title: "최근 본 꿈", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="diary/new"
+          options={{ title: "꿈 기록", headerBackTitle: "뒤로" }}
+        />
+        <Stack.Screen
+          name="diary/[id]"
+          options={{ title: "꿈 일기", headerBackTitle: "뒤로" }}
+        />
       </Stack>
-    </ThemeProvider>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemePreferenceProvider>
+      <RootLayoutNav />
+    </ThemePreferenceProvider>
   );
 }

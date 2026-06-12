@@ -1,68 +1,84 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Tabs } from "expo-router";
+import { Platform, Text } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { useTheme } from "@/hooks/useTheme";
+
+const TAB_BAR_CONTENT = 56;
+
+function TabIcon({ label, focused }: { label: string; focused: boolean }) {
+  const icons: Record<string, string> = {
+    홈: "🏠",
+    검색: "🔍",
+    "즐겨찾기": "⭐",
+    "꿈 일기": "📔",
+    더보기: "☰",
+  };
+  return (
+    <Text style={{ fontSize: focused ? 20 : 18, opacity: focused ? 1 : 0.55 }}>
+      {icons[label] ?? "•"}
+    </Text>
+  );
+}
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const bottomInset =
+    Platform.OS === "android" ? Math.max(insets.bottom, 8) : Math.max(insets.bottom, 24);
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        headerShown: false,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textTertiary,
+        tabBarStyle: {
+          backgroundColor: colors.card,
+          borderTopColor: colors.borderLight,
+          height: TAB_BAR_CONTENT + bottomInset,
+          paddingBottom: bottomInset,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: "600",
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: "홈",
+          tabBarIcon: ({ focused }) => <TabIcon label="홈" focused={focused} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="search-tab"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
+          title: "검색",
+          tabBarIcon: ({ focused }) => <TabIcon label="검색" focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="favorites-tab"
+        options={{
+          title: "즐겨찾기",
+          tabBarIcon: ({ focused }) => <TabIcon label="즐겨찾기" focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="diary"
+        options={{
+          title: "꿈 일기",
+          tabBarIcon: ({ focused }) => <TabIcon label="꿈 일기" focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="more"
+        options={{
+          title: "더보기",
+          tabBarIcon: ({ focused }) => <TabIcon label="더보기" focused={focused} />,
         }}
       />
     </Tabs>
