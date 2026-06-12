@@ -35,8 +35,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "build": "expo export -p web",
-    "generate:icons": "node scripts/generate-app-icons.mjs"
+    "build": "node scripts/generate-sitemap.mjs && expo export -p web",
+    "generate:icons": "node scripts/generate-app-icons.mjs",
+    "generate:sitemap": "node scripts/generate-sitemap.mjs"
   },
   "private": true
 }
