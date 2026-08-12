@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dreampedia.vercel.app/sitemap.xml
+Sitemap: https://dreampedia-web.vercel.app/sitemap.xml
