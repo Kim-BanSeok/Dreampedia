@@ -1,5 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { Platform } from "react-native";
+import { Analytics } from "@vercel/analytics/react";
 
 import { ThemePreferenceProvider } from "@/context/ThemePreferenceContext";
 import { useTheme } from "@/hooks/useTheme";
@@ -13,6 +15,7 @@ function RootLayoutNav() {
 
   return (
     <>
+      {Platform.OS === "web" && <Analytics />}
       <StatusBar style={isDark ? "light" : "dark"} />
       <Stack
         screenOptions={{
